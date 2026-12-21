@@ -49,6 +49,20 @@ Provider, skill, and program records default to unverified. Public provider and 
 
 List endpoints support bounded `offset` and `limit` pagination. Use Alembic revisions for schema changes (`alembic revision --autogenerate -m "describe change"`, then review the generated migration).
 
+## Backend tests
+
+Install test dependencies with `pip install -r requirements-test.txt`. Unit tests live in `tests/unit`; PostgreSQL integration tests live in `tests/postgres_integration`. Integration tests require a dedicated PostgreSQL database ending in `_test`, migrated to Alembic head. They use synthetic rows inside rollback-only transactions and never drop tables or volumes.
+
+```powershell
+$env:DATABASE_URL = "postgresql+psycopg://aajeevika:aajeevika@localhost:5432/aajeevika_saathi_test"
+$env:TEST_DATABASE_URL = $env:DATABASE_URL
+alembic upgrade head
+pytest tests/unit
+pytest tests/postgres_integration
+```
+
+`test_expired_batch_exclusion_contract` is an expected failure: the current API has no batch entity or expiry field, so expiry cannot yet be represented or enforced without a separate feature decision.
+
 ## Configuration
 
 | Variable | Purpose |

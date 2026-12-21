@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, String, Table, Text, UniqueConstraint, func
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, String, Table, Text, UniqueConstraint, false, func, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -49,7 +49,7 @@ class Skill(Base):
     qualification_code: Mapped[str | None] = mapped_column(String(30))
     description: Mapped[str | None] = mapped_column(Text)
     nsqf_level: Mapped[str | None] = mapped_column(String(30))
-    verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     beneficiaries: Mapped[list[Beneficiary]] = relationship(secondary=beneficiary_skills, back_populates="skills")
     programs: Mapped[list["Program"]] = relationship(secondary=program_skills, back_populates="skills")
 
@@ -61,7 +61,7 @@ class Provider(Base):
     organization_name: Mapped[str] = mapped_column(String(180))
     description: Mapped[str | None] = mapped_column(Text)
     location: Mapped[str | None] = mapped_column(String(200))
-    verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     user: Mapped[User] = relationship(back_populates="provider")
     programs: Mapped[list["Program"]] = relationship(back_populates="provider", cascade="all, delete-orphan")
 
@@ -77,7 +77,7 @@ class Program(Base):
     location: Mapped[str | None] = mapped_column(String(200))
     duration: Mapped[str | None] = mapped_column(String(100))
     application_url: Mapped[str | None] = mapped_column(String(500))
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     provider: Mapped[Provider] = relationship(back_populates="programs")
     skills: Mapped[list[Skill]] = relationship(secondary=program_skills, back_populates="programs")
