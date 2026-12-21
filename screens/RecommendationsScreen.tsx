@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native
 import { ScreenContainer } from '../components/ScreenContainer';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { GlassCard } from '../components/GlassCard';
+import { PrototypeNotice } from '../components/PrototypeNotice';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
@@ -15,7 +16,6 @@ import {
   Wrench,
   ArrowRight,
   Sparkles,
-  ShieldCheck,
   CheckCircle2,
   TrendingUp,
   Award,
@@ -79,6 +79,10 @@ export const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({
           </Text>
         </View>
       </AnimatedEntrance>
+
+      <PrototypeNotice style={styles.prototypeNotice}>
+        Pathways and match scores use sample data. Course availability, costs and programme support have not been verified.
+      </PrototypeNotice>
 
       {/* "Why these paths?" Chips */}
       <AnimatedEntrance delay={180} distance={15}>
@@ -194,13 +198,13 @@ export const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({
                   </View>
                   <View style={styles.infoDivider} />
                   <View style={styles.infoCol}>
-                    <Text style={styles.infoLabel}>Income Est.</Text>
+                    <Text style={styles.infoLabel}>Sample income</Text>
                     <Text style={styles.infoVal}>{pathway.avgMonthlyIncome.split('/')[0]}</Text>
                   </View>
                   <View style={styles.infoDivider} />
                   <View style={styles.infoCol}>
                     <Text style={styles.infoLabel}>Support</Text>
-                    <Text style={[styles.infoVal, { color: colors.green[700] }]}>100% GIA Grant</Text>
+                    <Text style={[styles.infoVal, { color: colors.green[700] }]}>Check eligibility</Text>
                   </View>
                 </View>
 
@@ -235,13 +239,6 @@ export const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({
         })}
       </View>
 
-      {/* Prototype Sample Data Notice */}
-      <View style={styles.prototypeNotice}>
-        <ShieldCheck size={14} color={colors.navy[500]} />
-        <Text style={styles.prototypeNoticeText}>
-          Simulated AI pathways for SIH prototype evaluation. Aligned to National Skill Qualification Framework (NSQF).
-        </Text>
-      </View>
     </ScreenContainer>
   );
 };
@@ -462,17 +459,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   prototypeNotice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: spacing.lg,
-    paddingHorizontal: spacing.sm,
-    gap: 8,
-  },
-  prototypeNoticeText: {
-    ...typography.caption,
-    fontSize: 11,
-    color: colors.navy[500],
-    flex: 1,
-    lineHeight: 15,
+    marginVertical: spacing.md,
   },
 });

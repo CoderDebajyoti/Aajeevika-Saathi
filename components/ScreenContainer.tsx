@@ -7,7 +7,6 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowLeft, Sparkles } from 'lucide-react-native';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
@@ -35,18 +34,6 @@ export const ScreenContainer: React.FC<ScreenContainerProps> = ({
 }) => {
   return (
     <View style={styles.container}>
-      {/* Subtle organic light canvas background */}
-      <View style={styles.backgroundCanvas} pointerEvents="none">
-        <LinearGradient
-          colors={['#FFF2E0', '#FFFDF8']}
-          style={styles.topAmbient}
-        />
-        <LinearGradient
-          colors={['transparent', '#F4F9F2']}
-          style={styles.bottomAmbient}
-        />
-      </View>
-
       {/* Top Header Bar */}
       <View style={styles.topHeader}>
         <View style={styles.leftHeader}>
@@ -103,29 +90,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface.background,
-  },
-  backgroundCanvas: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  topAmbient: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 280,
-    opacity: 0.6,
-  },
-  bottomAmbient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 220,
-    opacity: 0.7,
   },
   topHeader: {
     flexDirection: 'row',

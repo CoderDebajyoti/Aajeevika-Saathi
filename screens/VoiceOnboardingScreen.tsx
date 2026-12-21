@@ -55,9 +55,9 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
       {/* Screen Title & Motivation */}
       <AnimatedEntrance delay={100} distance={15}>
         <View style={styles.headerBlock}>
-          <Text style={styles.title}>Let's get to know you.</Text>
+        <Text style={styles.title}>Let’s get to know you.</Text>
           <Text style={styles.supportingText}>
-            You don't need to fill long forms. Just speak naturally and tell Saathi about yourself.
+            Preview the sample voice journey. Microphone access and speech recognition are not connected yet.
           </Text>
         </View>
       </AnimatedEntrance>
@@ -77,7 +77,7 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
         {voicePhase === 'ready' && (
           <View style={styles.statusPill}>
             <View style={[styles.statusDot, { backgroundColor: colors.orange[500] }]} />
-            <Text style={styles.statusText}>Ready to listen</Text>
+            <Text style={styles.statusText}>Ready to preview</Text>
           </View>
         )}
 
@@ -85,7 +85,7 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
           <View style={[styles.statusPill, { borderColor: colors.green[400] }]}>
             <View style={[styles.statusDot, { backgroundColor: colors.green[600] }]} />
             <Text style={[styles.statusText, { color: colors.green[700] }]}>
-              Listening to your natural voice...
+              Demo: listening state...
             </Text>
           </View>
         )}
@@ -94,7 +94,7 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
           <View style={[styles.statusPill, { borderColor: colors.cyan[400] }]}>
             <View style={[styles.statusDot, { backgroundColor: colors.cyan[600] }]} />
             <Text style={[styles.statusText, { color: colors.cyan[700] }]}>
-              Understanding your dialect & background...
+              Demo: processing sample responses...
             </Text>
           </View>
         )}
@@ -103,7 +103,7 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
           <View style={[styles.statusPill, { borderColor: colors.green[500], backgroundColor: '#F0FDF4' }]}>
             <CheckCircle2 size={14} color={colors.green[700]} />
             <Text style={[styles.statusText, { color: colors.green[800], fontWeight: '700' }]}>
-              Voice Connected • Crystal Clear
+              Voice demo complete
             </Text>
           </View>
         )}
@@ -115,10 +115,10 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
           <GlassCard tint="warm" style={styles.promptCard}>
             <View style={styles.promptCardHeader}>
               <Sparkles size={18} color={colors.orange[600]} />
-              <Text style={styles.promptCardTitle}>Voice Check Successful</Text>
+              <Text style={styles.promptCardTitle}>Voice interaction preview</Text>
             </View>
             <Text style={styles.promptCardBody}>
-              "I'll ask you a few simple questions about your skills, work and goals. Speak freely in Hindi or any local dialect."
+              A future version can ask about your skills, work and goals. This demo uses prepared sample responses.
             </Text>
           </GlassCard>
         </AnimatedEntrance>
@@ -127,10 +127,10 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
           <GlassCard tint="neutral" variant="subtle" style={styles.promptCard}>
             <View style={styles.promptCardHeader}>
               <Mic size={16} color={colors.navy[600]} />
-              <Text style={styles.promptCardTitle}>No Typing Needed</Text>
+              <Text style={styles.promptCardTitle}>Voice interaction preview</Text>
             </View>
             <Text style={styles.promptCardBody}>
-              Tap "Start Talking" below. Saathi is trained to listen in over 12 Indian languages and dialects.
+              Tap “Start Demo” to preview the conversation states. This prototype does not record audio.
             </Text>
           </GlassCard>
         </AnimatedEntrance>
@@ -147,8 +147,8 @@ export const VoiceOnboardingScreen: React.FC<VoiceOnboardingScreenProps> = ({
           />
         ) : (
           <PrimaryButton
-            label={voicePhase === 'ready' ? 'Start Talking' : 'Calibrating Voice...'}
-            subtitle={voicePhase === 'ready' ? 'Simulate voice connection' : 'Listening & Processing'}
+            label={voicePhase === 'ready' ? 'Start Demo' : 'Demo in progress...'}
+            subtitle={voicePhase === 'ready' ? 'Preview the voice flow' : 'Simulated interaction'}
             icon={<Mic size={20} color="#FFFFFF" strokeWidth={2.4} />}
             onPress={handleStartTalking}
             disabled={voicePhase !== 'ready'}

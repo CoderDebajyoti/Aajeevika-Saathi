@@ -32,6 +32,10 @@ yarn-error.*
 
 # local env files
 .env*.local
+/backend/.env
+/backend/.venv/
+__pycache__/
+*.py[cod]
 
 # typescript
 *.tsbuildinfo

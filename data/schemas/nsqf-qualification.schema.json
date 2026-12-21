@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aajeevika-saathi.invalid/schemas/nsqf-qualification.schema.json",
+  "title": "NSQF qualification catalog record",
+  "description": "Schema only. Entries require official source and current-status review; this does not assert that a qualification is active.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["qualificationId", "qualificationTitle", "qualificationCode", "nsqfLevel", "sector", "competencyDetails", "officialSource", "currentStatus", "verificationNotes"],
+  "properties": {
+    "qualificationId": { "type": "string", "minLength": 1 },
+    "qualificationTitle": { "type": "string", "minLength": 1 },
+    "qualificationCode": { "type": "string", "minLength": 1 },
+    "nsqfLevel": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "sector": { "type": "string", "description": "Sector name as stated by the awarding body/official record." },
+    "competencyDetails": {
+      "type": "array", "description": "Transcribe from the current official QP/NOS; do not infer from title.",
+      "items": { "type": "object", "additionalProperties": false, "required": ["nosCode", "nosTitle", "outcomes", "performanceCriteria", "knowledgeAndUnderstanding", "assessmentEvidence"], "properties": { "nosCode": { "type": "string" }, "nosTitle": { "type": "string" }, "outcomes": { "type": "array", "items": { "type": "string" } }, "performanceCriteria": { "type": "array", "items": { "type": "string" } }, "knowledgeAndUnderstanding": { "type": "array", "items": { "type": "string" } }, "assessmentEvidence": { "type": "array", "items": { "type": "string" } } } }
+    },
+    "qpVersion": { "type": ["string", "null"] },
+    "awardingBody": { "type": ["string", "null"] },
+    "officialSource": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["url", "sourceType", "checkedDate"], "properties": { "url": { "type": "string", "format": "uri" }, "sourceType": { "enum": ["NSDC", "NSQC", "awarding-body", "Sector-Skill-Council", "other-official"] }, "checkedDate": { "type": "string", "format": "date" }, "documentVersion": { "type": ["string", "null"] } } } },
+    "currentStatus": { "enum": ["unverified", "in-review", "active-confirmed", "retired", "suspended", "superseded", "unknown"] },
+    "verificationNotes": { "type": "string" },
+    "lastVerifiedDate": { "type": ["string", "null"], "format": "date" }
+  }
+}

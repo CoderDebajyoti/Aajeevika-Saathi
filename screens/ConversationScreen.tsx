@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { VoiceOrb, VoiceState } from '../components/VoiceOrb';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -88,12 +88,12 @@ export const ConversationScreen: React.FC<ConversationScreenProps> = ({
                 </View>
                 <Text style={styles.senderName}>Saathi Voice</Text>
                 <View style={styles.badgeVoice}>
-                  <Text style={styles.badgeVoiceText}>Audio</Text>
+                  <Text style={styles.badgeVoiceText}>Sample prompt</Text>
                 </View>
               </View>
 
-              <Text style={styles.questionText}>"{currentStep.question}"</Text>
-              <Text style={styles.questionHiText}>"{currentStep.questionHi}"</Text>
+              <Text style={styles.questionText}>“{currentStep.question}”</Text>
+              <Text style={styles.questionHiText}>“{currentStep.questionHi}”</Text>
             </GlassCard>
           </AnimatedEntrance>
 
@@ -104,14 +104,14 @@ export const ConversationScreen: React.FC<ConversationScreenProps> = ({
                 <View style={styles.userAvatar}>
                   <User size={14} color="#FFFFFF" strokeWidth={2.5} />
                 </View>
-                <Text style={styles.senderName}>You (Rameshwar)</Text>
+                <Text style={styles.senderName}>Sample participant</Text>
                 <View style={styles.badgeRecorded}>
-                  <Text style={styles.badgeRecordedText}>Recognized</Text>
+                  <Text style={styles.badgeRecordedText}>Sample response</Text>
                 </View>
               </View>
 
-              <Text style={styles.responseText}>"{currentStep.response}"</Text>
-              <Text style={styles.responseHiText}>"{currentStep.responseHi}"</Text>
+              <Text style={styles.responseText}>“{currentStep.response}”</Text>
+              <Text style={styles.responseHiText}>“{currentStep.responseHi}”</Text>
 
               {/* Real-time AI extraction chip */}
               <View style={styles.insightChip}>
@@ -129,7 +129,7 @@ export const ConversationScreen: React.FC<ConversationScreenProps> = ({
                   ? 'Confirm & Next Question'
                   : 'Complete & Synthesize'
               }
-              subtitle="Simulating native voice capture"
+              subtitle="Demo flow only • No audio recorded"
               icon={<ArrowRight size={18} color="#FFFFFF" strokeWidth={2.4} />}
               onPress={handleNextQuestion}
             />
@@ -144,11 +144,11 @@ export const ConversationScreen: React.FC<ConversationScreenProps> = ({
             </View>
 
             <Text style={styles.completedTitle}>
-              "Thanks. I have a good picture of where you are and where you want to go."
+              This preview shows how a sample livelihood profile could be summarized.
             </Text>
 
             <Text style={styles.completedBody}>
-              Analyzed your agricultural background, Class 12 foundation, electrical repairs aptitude, and localized entrepreneurship goals.
+              The profile below is example content only. No speech was recorded or analyzed.
             </Text>
 
             <View style={styles.summaryStatsRow}>

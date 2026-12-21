@@ -4,6 +4,7 @@ import { ScreenContainer } from '../components/ScreenContainer';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { GlassCard } from '../components/GlassCard';
+import { PrototypeNotice } from '../components/PrototypeNotice';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
 import { MockMapVisual } from '../components/MockMapVisual';
 import { colors } from '../theme/colors';
@@ -48,6 +49,10 @@ export const NearbyOpportunitiesScreen: React.FC<NearbyOpportunitiesScreenProps>
           </Text>
         </View>
       </AnimatedEntrance>
+
+      <PrototypeNotice style={styles.prototypeNotice}>
+        Listings are examples for this prototype. They are not live or verified.
+      </PrototypeNotice>
 
       {/* Stylized Abstract Location Map Visual */}
       <AnimatedEntrance delay={200} distance={20}>
@@ -123,12 +128,6 @@ export const NearbyOpportunitiesScreen: React.FC<NearbyOpportunitiesScreenProps>
         </GlassCard>
       </AnimatedEntrance>
 
-      {/* Prototype Notice */}
-      <View style={styles.prototypeNotice}>
-        <Text style={styles.prototypeNoticeText}>
-          * Sample opportunities simulated for your demo. Integrated with PM-AJAY GIA verified training providers.
-        </Text>
-      </View>
     </ScreenContainer>
   );
 };
@@ -262,14 +261,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   prototypeNotice: {
-    marginVertical: spacing.lg,
-    paddingHorizontal: spacing.sm,
-    alignItems: 'center',
-  },
-  prototypeNoticeText: {
-    ...typography.caption,
-    fontSize: 11,
-    color: colors.navy[400],
-    textAlign: 'center',
+    marginVertical: spacing.md,
   },
 });

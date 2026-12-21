@@ -1,14 +1,20 @@
 /**
- * Aajeevika Saathi - Brand & UI Color System
- * 
- * Aesthetic: HUMAN + FUTURISTIC + ORGANIC + INDIAN + PREMIUM + ACCESSIBLE
- * Theme: Warm Light Theme with Saffron, Growth Green, Trust Navy, and Sky Cyan AI accents.
+ * Aajeevika Saathi core palette.
+ * Use saffron for primary actions, green for progress, navy for text,
+ * and warm neutral surfaces for reading comfort. Cyan is reserved for data.
  */
 
 export const colors = {
+  brand: {
+    primary: '#C2410C',
+    growth: '#15803D',
+    ink: '#102A43',
+    canvas: '#FFFDF9',
+    surface: '#FFFFFF',
+  },
   // Semantic Color Mappings (Based on Brand Palette)
-  primaryOrange: '#F97316',
-  primaryGreen: '#16A34A',
+  primaryOrange: '#C2410C',
+  primaryGreen: '#15803D',
   deepNavy: '#102A43',
   softGreen: '#EDF9F1',
   softOrange: '#FFF2E8',
@@ -30,8 +36,6 @@ export const colors = {
     700: '#C2410C',
     800: '#9A3412',
     900: '#7C2D12',
-    gradient: ['#FB923C', '#EA580C'] as const,
-    glow: 'rgba(249, 115, 22, 0.25)',
     soft: '#FFF2E8',
   },
 
@@ -47,8 +51,6 @@ export const colors = {
     700: '#15803D',
     800: '#166534',
     900: '#14532D',
-    gradient: ['#22C55E', '#15803D'] as const,
-    glow: 'rgba(34, 197, 94, 0.22)',
     soft: '#EDF9F1',
   },
 
@@ -79,8 +81,6 @@ export const colors = {
     700: '#0369A1',
     800: '#075985',
     900: '#0C4A6E',
-    gradient: ['#38BDF8', '#0284C7'] as const,
-    glow: 'rgba(56, 189, 248, 0.25)',
     soft: '#EEF8FD',
   },
 
@@ -121,22 +121,18 @@ export const colors = {
     idle: {
       core: '#FB923C',
       outer: '#FDBA74',
-      glow: 'rgba(249, 115, 22, 0.2)',
     },
     listening: {
       core: '#22C55E',
       outer: '#86EFAC',
-      glow: 'rgba(34, 197, 94, 0.3)',
     },
     thinking: {
       core: '#38BDF8',
       outer: '#7DD3FC',
-      glow: 'rgba(56, 189, 248, 0.3)',
     },
     responding: {
       core: '#F97316',
       outer: '#22C55E',
-      glow: 'rgba(249, 115, 22, 0.35)',
     },
   },
 } as const;

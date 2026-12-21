@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { GlassCard } from '../components/GlassCard';
+import { PrototypeNotice } from '../components/PrototypeNotice';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
@@ -11,16 +12,11 @@ import { radii } from '../theme/radii';
 import { mockPathways, PathwayItem } from '../data/prototypeData';
 import {
   Sun,
-  Zap,
-  Award,
-  TrendingUp,
   MapPin,
   Clock,
   BookOpen,
   CheckCircle2,
   ArrowRight,
-  ShieldCheck,
-  ChevronDown,
 } from 'lucide-react-native';
 
 interface PathwayDetailScreenProps {
@@ -40,6 +36,10 @@ export const PathwayDetailScreen: React.FC<PathwayDetailScreenProps> = ({
       stepIndicator="Step 06 / 08"
       onBack={onBack}
     >
+      <PrototypeNotice style={styles.sampleNotice}>
+        This pathway is illustrative. Match score, course details, certification, income and programme support are not verified.
+      </PrototypeNotice>
+
       {/* Header Banner */}
       <AnimatedEntrance delay={100} distance={15}>
         <GlassCard tint="warm" style={styles.heroCard}>
@@ -67,13 +67,10 @@ export const PathwayDetailScreen: React.FC<PathwayDetailScreenProps> = ({
             </View>
             <View style={styles.metricItem}>
               <BookOpen size={14} color={colors.navy[500]} />
-              <Text style={styles.metricLabel}>70% Practical</Text>
+              <Text style={styles.metricLabel}>{pathway.mode}</Text>
             </View>
             <View style={styles.metricItem}>
-              <ShieldCheck size={14} color={colors.green[700]} />
-              <Text style={[styles.metricLabel, { color: colors.green[800], fontWeight: '700' }]}>
-                PM-AJAY 100% Free
-              </Text>
+              <Text style={[styles.metricLabel, { color: colors.navy[700], fontWeight: '700' }]}>Programme support: verify locally</Text>
             </View>
           </View>
         </GlassCard>
@@ -84,7 +81,7 @@ export const PathwayDetailScreen: React.FC<PathwayDetailScreenProps> = ({
         <GlassCard tint="green" style={styles.fitCard}>
           <View style={styles.fitHeader}>
             <CheckCircle2 size={16} color={colors.green[700]} />
-            <Text style={styles.fitTitle}>Why this fits you</Text>
+            <Text style={styles.fitTitle}>Example fit explanation</Text>
           </View>
           <Text style={styles.fitBody}>
             {pathway.fitReason}
@@ -97,62 +94,24 @@ export const PathwayDetailScreen: React.FC<PathwayDetailScreenProps> = ({
         <View style={styles.ladderContainer}>
           <Text style={styles.sectionHeaderTitle}>Visual NSQF Pathway</Text>
           <Text style={styles.sectionHeaderSub}>
-            From where you stand to certified financial independence
+            Example stages for discussion and verification
           </Text>
 
-          {/* Step 1: Your Skills */}
-          <View style={styles.ladderStepRow}>
-            <View style={[styles.ladderStepIcon, { backgroundColor: '#FEE2E2' }]}>
-              <Zap size={16} color="#DC2626" />
-            </View>
-            <View style={styles.ladderStepContent}>
-              <Text style={styles.ladderStepCategory}>YOUR FOUNDATION</Text>
-              <Text style={styles.ladderStepName}>Electrical Basics & Farming</Text>
-              <Text style={styles.ladderStepDesc}>Existing comfort with tools and circuits</Text>
-            </View>
-          </View>
-
-          <View style={styles.ladderConnector} />
-
-          {/* Step 2: Training */}
-          <View style={styles.ladderStepRow}>
-            <View style={[styles.ladderStepIcon, { backgroundColor: '#FFEDD5' }]}>
-              <Sun size={16} color={colors.orange[600]} />
-            </View>
-            <View style={styles.ladderStepContent}>
-              <Text style={[styles.ladderStepCategory, { color: colors.orange[700] }]}>6-MONTH TRAINING</Text>
-              <Text style={styles.ladderStepName}>Solar PV Rooftop Installation</Text>
-              <Text style={styles.ladderStepDesc}>DC wiring, invertor mapping & safety codes</Text>
-            </View>
-          </View>
-
-          <View style={styles.ladderConnector} />
-
-          {/* Step 3: Certification */}
-          <View style={styles.ladderStepRow}>
-            <View style={[styles.ladderStepIcon, { backgroundColor: colors.cyan[100] }]}>
-              <Award size={16} color={colors.cyan[700]} />
-            </View>
-            <View style={styles.ladderStepContent}>
-              <Text style={[styles.ladderStepCategory, { color: colors.cyan[700] }]}>NSQF LEVEL 4 CERTIFICATION</Text>
-              <Text style={styles.ladderStepName}>National Skill Qualification Standard</Text>
-              <Text style={styles.ladderStepDesc}>Govt-recognized badge recognized nationwide</Text>
-            </View>
-          </View>
-
-          <View style={styles.ladderConnector} />
-
-          {/* Step 4: Opportunity & Income */}
-          <View style={styles.ladderStepRow}>
-            <View style={[styles.ladderStepIcon, { backgroundColor: colors.green[100] }]}>
-              <TrendingUp size={16} color={colors.green[700]} />
-            </View>
-            <View style={styles.ladderStepContent}>
-              <Text style={[styles.ladderStepCategory, { color: colors.green[700] }]}>SUSTAINABLE LIVELIHOOD</Text>
-              <Text style={styles.ladderStepName}>Local Installation & Service Enterprise</Text>
-              <Text style={styles.ladderStepDesc}>Estimated ₹18,000 - ₹28,000 / month with toolkit grant</Text>
-            </View>
-          </View>
+          {pathway.pathwaySteps.map((step, index) => (
+            <React.Fragment key={`${pathway.id}-${index}`}>
+              {index > 0 && <View style={styles.ladderConnector} />}
+              <View style={styles.ladderStepRow}>
+                <View style={[styles.ladderStepIcon, { backgroundColor: index % 2 === 0 ? colors.orange[100] : colors.green[100] }]}>
+                  <Text style={styles.stepNumber}>{index + 1}</Text>
+                </View>
+                <View style={styles.ladderStepContent}>
+                  <Text style={styles.ladderStepCategory}>SAMPLE STEP {index + 1}</Text>
+                  <Text style={styles.ladderStepName}>{step.title}</Text>
+                  <Text style={styles.ladderStepDesc}>{step.subtitle}</Text>
+                </View>
+              </View>
+            </React.Fragment>
+          ))}
         </View>
       </AnimatedEntrance>
 
@@ -160,7 +119,7 @@ export const PathwayDetailScreen: React.FC<PathwayDetailScreenProps> = ({
       <AnimatedEntrance delay={420} distance={20} style={styles.actionWrap}>
         <PrimaryButton
           label="Find Opportunities Nearby"
-          subtitle="Explore local training centres within 10 km"
+          subtitle="View sample opportunity listings"
           icon={<MapPin size={18} color="#FFFFFF" strokeWidth={2.4} />}
           onPress={onFindOpportunities}
         />
@@ -170,6 +129,9 @@ export const PathwayDetailScreen: React.FC<PathwayDetailScreenProps> = ({
 };
 
 const styles = StyleSheet.create({
+  sampleNotice: {
+    marginBottom: spacing.sm,
+  },
   heroCard: {
     padding: 18,
     borderRadius: radii.xl,
@@ -312,6 +274,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
+  },
+  stepNumber: {
+    ...typography.caption,
+    color: colors.navy[900],
+    fontWeight: '800',
   },
   ladderStepContent: {
     flex: 1,

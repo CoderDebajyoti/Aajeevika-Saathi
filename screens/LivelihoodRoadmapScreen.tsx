@@ -6,6 +6,7 @@ import { SecondaryButton } from '../components/SecondaryButton';
 import { GlassCard } from '../components/GlassCard';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
 import { CurvedRoadmap } from '../components/CurvedRoadmap';
+import { PrototypeNotice } from '../components/PrototypeNotice';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { spacing } from '../theme/spacing';
@@ -49,23 +50,27 @@ export const LivelihoodRoadmapScreen: React.FC<LivelihoodRoadmapScreenProps> = (
         </View>
       </AnimatedEntrance>
 
+      <PrototypeNotice style={styles.prototypeNotice}>
+        Example roadmap only. Provider, distance, timing, funding and registration details are not connected or verified.
+      </PrototypeNotice>
+
       {/* Progress Status Bar */}
       <AnimatedEntrance delay={180} distance={15}>
         <View style={styles.statusBanner}>
           <View style={styles.statusItem}>
-            <Text style={styles.statusLabel}>Completed</Text>
+            <Text style={styles.statusLabel}>Sample status</Text>
             <View style={styles.statusRow}>
               <CheckCircle2 size={13} color={colors.green[600]} />
-              <Text style={styles.statusValue}>Profile & Gap Analysis</Text>
+              <Text style={styles.statusValue}>Profile preview</Text>
             </View>
           </View>
           <View style={styles.statusDivider} />
           <View style={styles.statusItem}>
-            <Text style={[styles.statusLabel, { color: colors.orange[600] }]}>Current Stage</Text>
+            <Text style={[styles.statusLabel, { color: colors.orange[700] }]}>Example next step</Text>
             <View style={styles.statusRow}>
               <Sparkles size={13} color={colors.orange[600]} />
               <Text style={[styles.statusValue, { color: colors.orange[700], fontWeight: '800' }]}>
-                Solar Training
+                Training preview
               </Text>
             </View>
           </View>
@@ -83,7 +88,7 @@ export const LivelihoodRoadmapScreen: React.FC<LivelihoodRoadmapScreenProps> = (
           <View style={styles.nextStepHeader}>
             <View style={styles.nextBadge}>
               <Sparkles size={12} color={colors.orange[700]} />
-              <Text style={styles.nextBadgeText}>YOUR IMMEDIATE NEXT STEP</Text>
+              <Text style={styles.nextBadgeText}>EXAMPLE NEXT STEP</Text>
             </View>
             <View style={styles.distPill}>
               <MapPin size={12} color={colors.orange[600]} />
@@ -91,30 +96,30 @@ export const LivelihoodRoadmapScreen: React.FC<LivelihoodRoadmapScreenProps> = (
             </View>
           </View>
 
-          <Text style={styles.nextCentreTitle}>Pradhan Mantri Kaushal Kendra (PMKK)</Text>
+          <Text style={styles.nextCentreTitle}>Sample training centre</Text>
           <Text style={styles.nextCentreDesc}>
-            Batch begins on 1st of next month. 8 beneficiary seats remaining under PM-AJAY 100% grant.
+            Example schedule and seat information. No booking is available from this prototype.
           </Text>
 
           <View style={styles.benefitsRow}>
             <View style={styles.benefitChip}>
               <CheckCircle2 size={11} color={colors.green[600]} />
-              <Text style={styles.benefitText}>100% Free Training</Text>
+              <Text style={styles.benefitText}>Sample course detail</Text>
             </View>
             <View style={styles.benefitChip}>
               <CheckCircle2 size={11} color={colors.green[600]} />
-              <Text style={styles.benefitText}>₹1,500/mo Travel Aid</Text>
+              <Text style={styles.benefitText}>Sample support detail</Text>
             </View>
             <View style={styles.benefitChip}>
               <CheckCircle2 size={11} color={colors.green[600]} />
-              <Text style={styles.benefitText}>Toolkit Provided</Text>
+              <Text style={styles.benefitText}>Verify with provider</Text>
             </View>
           </View>
 
           <View style={styles.cardActions}>
             <PrimaryButton
-              label="Explore Opportunity Details"
-              subtitle="Register interest for PMKK batch"
+              label="Preview Opportunity Details"
+              subtitle="Demo only • no referral submitted"
               icon={<ArrowRight size={18} color="#FFFFFF" strokeWidth={2.4} />}
               onPress={() => setShowEnquiryModal(true)}
             />
@@ -141,8 +146,8 @@ export const LivelihoodRoadmapScreen: React.FC<LivelihoodRoadmapScreenProps> = (
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Seat Reservation Simulated</Text>
-              <TouchableOpacity onPress={() => setShowEnquiryModal(false)}>
+              <Text style={styles.modalTitle}>Prototype preview only</Text>
+              <TouchableOpacity onPress={() => setShowEnquiryModal(false)} accessibilityRole="button" accessibilityLabel="Close preview">
                 <X size={18} color={colors.navy[800]} />
               </TouchableOpacity>
             </View>
@@ -150,12 +155,12 @@ export const LivelihoodRoadmapScreen: React.FC<LivelihoodRoadmapScreenProps> = (
             <View style={styles.modalSuccessBanner}>
               <CheckCircle2 size={24} color={colors.green[600]} />
               <Text style={styles.modalSuccessText}>
-                Rameshwar Kumar's voice profile has been mapped to PMKK Centre batch #SPV-401!
+                No seat has been reserved and no personal information has been sent.
               </Text>
             </View>
 
             <Text style={styles.modalDetailsText}>
-              In the live system, an automated SMS & IVR call in Hindi will be dispatched to the beneficiary with batch timings and nodal officer contact.
+              This screen demonstrates a possible next step. Provider contact and referral workflows are not implemented.
             </Text>
 
             <PrimaryButton
@@ -171,6 +176,9 @@ export const LivelihoodRoadmapScreen: React.FC<LivelihoodRoadmapScreenProps> = (
 };
 
 const styles = StyleSheet.create({
+  prototypeNotice: {
+    marginVertical: spacing.sm,
+  },
   headerBlock: {
     marginVertical: spacing.xs,
   },

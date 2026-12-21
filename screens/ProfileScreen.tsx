@@ -5,7 +5,8 @@ import { PrimaryButton } from '../components/PrimaryButton';
 import { SecondaryButton } from '../components/SecondaryButton';
 import { GlassCard } from '../components/GlassCard';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
-import { TrustBadge } from '../components/TrustBadge';
+import { FormInput } from '../components/FormInput';
+import { PrototypeNotice } from '../components/PrototypeNotice';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { spacing } from '../theme/spacing';
@@ -35,6 +36,27 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onContinue,
 }) => {
   const [showEditModal, setShowEditModal] = useState<boolean>(false);
+  const [profile, setProfile] = useState(mockProfile);
+  const [draftName, setDraftName] = useState(mockProfile.name);
+  const [draftEducation, setDraftEducation] = useState(mockProfile.education);
+  const [draftLivelihood, setDraftLivelihood] = useState(mockProfile.currentLivelihood);
+
+  const openEditModal = () => {
+    setDraftName(profile.name);
+    setDraftEducation(profile.education);
+    setDraftLivelihood(profile.currentLivelihood);
+    setShowEditModal(true);
+  };
+
+  const saveProfile = () => {
+    setProfile(current => ({
+      ...current,
+      name: draftName.trim() || current.name,
+      education: draftEducation.trim() || current.education,
+      currentLivelihood: draftLivelihood.trim() || current.currentLivelihood,
+    }));
+    setShowEditModal(false);
+  };
 
   return (
     <ScreenContainer
@@ -45,20 +67,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* Title & Introduction */}
       <AnimatedEntrance delay={100} distance={15}>
         <View style={styles.headerBlock}>
-          <Text style={styles.title}>Here's what I understood.</Text>
-          <Text style={styles.subtitle}>Your personalized livelihood profile</Text>
+          <Text style={styles.title}>Here’s what I understood.</Text>
+          <Text style={styles.subtitle}>Sample participant: {profile.name}</Text>
         </View>
       </AnimatedEntrance>
 
-      {/* Verified Beneficiary Card Header */}
-      <AnimatedEntrance delay={150} distance={15}>
-        <View style={styles.beneficiaryBadgeRow}>
-          <TrustBadge
-            label="PM-AJAY GIA Candidate"
-            sublabel="Direct Special Skilling Grant Eligible"
-          />
-        </View>
-      </AnimatedEntrance>
+      <PrototypeNotice>
+        Sample profile for this prototype. It does not confirm programme eligibility.
+      </PrototypeNotice>
 
       {/* Floating Organic Profile Cards */}
       <View style={styles.cardsGrid}>
@@ -70,7 +86,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </View>
             <View style={styles.cardContent}>
               <Text style={styles.cardLabel}>Education</Text>
-              <Text style={styles.cardValue}>{mockProfile.education}</Text>
+              <Text style={styles.cardValue}>{profile.education}</Text>
             </View>
             <View style={styles.checkPill}>
               <CheckCircle2 size={13} color={colors.green[600]} />
@@ -86,7 +102,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </View>
             <View style={styles.cardContent}>
               <Text style={styles.cardLabel}>Current Livelihood</Text>
-              <Text style={styles.cardValue}>{mockProfile.currentLivelihood}</Text>
+              <Text style={styles.cardValue}>{profile.currentLivelihood}</Text>
             </View>
             <View style={styles.checkPill}>
               <CheckCircle2 size={13} color={colors.green[600]} />
@@ -103,7 +119,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <View style={styles.cardContent}>
               <Text style={styles.cardLabel}>Existing Skills</Text>
               <View style={styles.skillsChipsRow}>
-                {mockProfile.existingSkills.map((skill, idx) => (
+                {profile.existingSkills.map((skill, idx) => (
                   <View key={idx} style={styles.skillChip}>
                     <Text style={styles.skillChipText}>{skill}</Text>
                   </View>
@@ -122,7 +138,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <View style={styles.cardContent}>
               <Text style={styles.cardLabel}>Interest & Aspiration</Text>
               <View style={styles.skillsChipsRow}>
-                {mockProfile.interest.map((item, idx) => (
+                {profile.interest.map((item, idx) => (
                   <View key={idx} style={[styles.skillChip, { backgroundColor: colors.cyan[50], borderColor: colors.cyan[200] }]}>
                     <Text style={[styles.skillChipText, { color: colors.cyan[800] }]}>{item}</Text>
                   </View>
@@ -140,7 +156,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </View>
             <View style={styles.cardContent}>
               <Text style={styles.cardLabel}>Preferred Mobility</Text>
-              <Text style={styles.cardValue}>{mockProfile.mobility}</Text>
+              <Text style={styles.cardValue}>{profile.mobility}</Text>
             </View>
           </GlassCard>
         </AnimatedEntrance>
@@ -154,7 +170,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <View style={styles.cardContent}>
               <Text style={[styles.cardLabel, { color: colors.orange[800] }]}>Primary Goal</Text>
               <Text style={[styles.cardValue, { color: colors.navy[900], fontWeight: '800' }]}>
-                {mockProfile.goal}
+                {profile.goal}
               </Text>
             </View>
           </GlassCard>
@@ -177,7 +193,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           <SecondaryButton
             label="Edit Profile"
             icon={<Edit3 size={15} color={colors.navy[700]} />}
-            onPress={() => setShowEditModal(true)}
+            onPress={openEditModal}
             style={styles.secondaryBtn}
           />
         </View>
@@ -193,17 +209,42 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Edit Profile</Text>
-              <TouchableOpacity onPress={() => setShowEditModal(false)}>
+              <Text style={styles.modalTitle}>Edit sample profile</Text>
+              <TouchableOpacity
+                onPress={() => setShowEditModal(false)}
+                accessibilityRole="button"
+                accessibilityLabel="Close profile editor"
+              >
                 <X size={18} color={colors.navy[800]} />
               </TouchableOpacity>
             </View>
+            <FormInput
+              label="Name"
+              value={draftName}
+              onChangeText={setDraftName}
+              autoCapitalize="words"
+              returnKeyType="next"
+            />
+            <FormInput
+              label="Education"
+              value={draftEducation}
+              onChangeText={setDraftEducation}
+              autoCapitalize="sentences"
+              returnKeyType="next"
+            />
+            <FormInput
+              label="Current livelihood"
+              value={draftLivelihood}
+              onChangeText={setDraftLivelihood}
+              autoCapitalize="sentences"
+              returnKeyType="done"
+            />
             <Text style={styles.modalBody}>
-              Profile editing will be available here in the full version. In this SIH prototype demonstration, you can proceed with the synthesized profile.
+              Changes are kept in this demo session only.
             </Text>
             <PrimaryButton
-              label="Understood, Keep Profile"
-              onPress={() => setShowEditModal(false)}
+              label="Save sample profile"
+              onPress={saveProfile}
               style={{ marginTop: spacing.md }}
             />
           </View>

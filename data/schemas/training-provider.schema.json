@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aajeevika-saathi.invalid/schemas/training-provider.schema.json",
+  "title": "Training provider catalog record",
+  "description": "Schema only. No provider records have been verified or populated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["providerId", "organizationName", "location", "contactInformation", "coursesOffered", "nsqfQualificationReferences", "availabilityStatus", "verificationStatus", "lastVerifiedDate", "sourceReference"],
+  "properties": {
+    "providerId": { "type": "string", "minLength": 1, "description": "Stable catalog identifier assigned by the project; not a government/provider ID unless sourced." },
+    "organizationName": { "type": "string", "minLength": 1 },
+    "location": {
+      "type": "object", "additionalProperties": false,
+      "required": ["address", "district", "state", "country"],
+      "properties": {
+        "address": { "type": "string" }, "district": { "type": "string" },
+        "state": { "type": "string" }, "postalCode": { "type": ["string", "null"] },
+        "country": { "type": "string", "const": "India" },
+        "latitude": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "longitude": { "type": ["number", "null"], "minimum": -180, "maximum": 180 }
+      }
+    },
+    "contactInformation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["phone", "email", "contactName"],
+      "properties": { "phone": { "type": ["string", "null"] }, "email": { "type": ["string", "null"], "format": "email" }, "contactName": { "type": ["string", "null"] } }
+    },
+    "coursesOffered": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["courseId", "title", "programStatus", "batchAvailability"], "properties": { "courseId": { "type": "string" }, "title": { "type": "string" }, "programStatus": { "enum": ["unverified", "verified", "suspended", "ended", "unknown"] }, "batchAvailability": { "enum": ["open", "planned", "closed", "none-confirmed", "unknown"] }, "startDate": { "type": ["string", "null"], "format": "date" }, "endDate": { "type": ["string", "null"], "format": "date" }, "seats": { "type": ["integer", "null"], "minimum": 0 }, "deliveryLanguage": { "type": "array", "items": { "type": "string" } }, "deliveryMode": { "type": ["string", "null"] }, "duration": { "type": ["string", "null"] }, "accessibilityDetails": { "type": ["string", "null"] }, "prerequisites": { "type": "array", "items": { "type": "string" } }, "feesAndSupport": { "type": ["string", "null"], "description": "Only sourced and approved fee, stipend, or funding details." } } } },
+    "nsqfQualificationReferences": { "type": "array", "items": { "type": "string", "description": "Qualification catalog ID; must resolve to a qualification record and its official source." } },
+    "availabilityStatus": { "enum": ["open", "planned", "closed", "none-confirmed", "unknown"] },
+    "verificationStatus": { "enum": ["unverified", "in-review", "verified", "rejected", "expired"] },
+    "lastVerifiedDate": { "type": ["string", "null"], "format": "date", "description": "Null until a dated verification has occurred." },
+    "sourceReference": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["url", "sourceType", "checkedDate", "checkedBy"], "properties": { "url": { "type": "string", "format": "uri" }, "sourceType": { "enum": ["official-register", "awarding-body", "provider-confirmation", "scheme-authority", "other"] }, "checkedDate": { "type": "string", "format": "date" }, "checkedBy": { "type": "string" }, "notes": { "type": ["string", "null"] } } } },
+    "verificationNotes": { "type": "string" }
+  }
+}

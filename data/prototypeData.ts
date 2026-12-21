@@ -1,6 +1,7 @@
 /**
  * Aajeevika Saathi - Prototype Mock Data
- * Realistic data tailored for PM-AJAY GIA Beneficiary livelihood journey.
+ * Illustrative content for UI demonstrations only. These records are not
+ * sourced from live providers and do not confirm programme rules or eligibility.
  */
 
 export interface ConversationStep {
@@ -20,7 +21,7 @@ export interface ProfileData {
   interest: string[];
   mobility: string;
   goal: string;
-  pmAjayEligible: boolean;
+  pmAjayEligible: boolean | null;
   category: string;
 }
 
@@ -122,7 +123,7 @@ export const mockConversation: ConversationStep[] = [
   },
 ];
 
-// 2. Mock AI-Generated Profile
+// 2. Sample profile for the prototype
 export const mockProfile: ProfileData = {
   name: "Rameshwar Kumar",
   education: "Class 12 Completed",
@@ -131,8 +132,8 @@ export const mockProfile: ProfileData = {
   interest: ["Technical Work", "Self Employment"],
   mobility: "Nearby Area (Within 10 km)",
   goal: "Build a Sustainable Livelihood",
-  pmAjayEligible: true,
-  category: "GIA Beneficiary • Special Livelihood Grant Eligible",
+  pmAjayEligible: null,
+  category: "Prototype sample • Eligibility not assessed",
 };
 
 // 3. Mock Skill Landscape Data
@@ -215,7 +216,7 @@ export const mockPathways: PathwayItem[] = [
     mode: "Practical (70%) + Classroom (30%)",
     nsqfLevel: "NSQF Level 4 (National Skill Standard)",
     avgMonthlyIncome: "₹18,000 - ₹28,000 / month",
-    governmentGrant: "100% Fee Subsidy via PM-AJAY GIA Component",
+    governmentGrant: "Programme support not verified",
     fitReason:
       "You already have basic electrical experience, familiarity with rural tools, and an interest in self-employment.",
     pathwaySteps: [
@@ -231,12 +232,12 @@ export const mockPathways: PathwayItem[] = [
       },
       {
         title: "NSQF-Aligned Certification",
-        subtitle: "Govt-recognized national skill credential",
+        subtitle: "Example credential; recognition not verified",
         iconName: "Award",
       },
       {
         title: "Livelihood & Enterprise",
-        subtitle: "PM-AJAY toolkit grant & local client network",
+        subtitle: "Example livelihood step; provider support not verified",
         iconName: "TrendingUp",
       },
     ],
@@ -257,7 +258,7 @@ export const mockPathways: PathwayItem[] = [
     mode: "On-the-job Apprenticeship",
     nsqfLevel: "NSQF Level 3",
     avgMonthlyIncome: "₹15,000 - ₹24,000 / month",
-    governmentGrant: "Tool-kit Grant + Standup India Credit Linkage",
+    governmentGrant: "Programme support not verified",
     fitReason:
       "Directly builds on your stated goal to start an independent enterprise within your nearby area.",
     pathwaySteps: [
@@ -294,7 +295,7 @@ export const mockPathways: PathwayItem[] = [
     mode: "Classroom + Paid Industry Internship",
     nsqfLevel: "NSQF Level 4",
     avgMonthlyIncome: "₹16,000 - ₹22,000 / month",
-    governmentGrant: "Monthly Training Stipend Included",
+    governmentGrant: "Programme support not verified",
     fitReason:
       "Ideal if you prefer structured hands-on apprenticeship with guaranteed local placement.",
     pathwaySteps: [
@@ -322,39 +323,39 @@ export const mockPathways: PathwayItem[] = [
 export const mockOpportunities: OpportunityItem[] = [
   {
     id: "opp_1",
-    title: "Pradhan Mantri Kaushal Kendra (PMKK)",
+    title: "Example District Training Centre",
     distance: "2.4 km away",
     type: "Training",
-    address: "Block Development Office Road, Sector 4",
-    timing: "Batches: Morning (9 AM - 1 PM) & Evening",
-    stipend: "Free Training + ₹1,500/mo Travel Allowance",
+    address: "Example location • replace with verified centre",
+    timing: "Example schedule • confirm with provider",
+    stipend: "Not verified",
     seatsRemaining: 8,
-    tags: ["Solar PV Installation", "NSQF Certified", "PM-AJAY Partner"],
-    phone: "+91 98765 43210",
+    tags: ["Solar PV example", "Course details unverified", "Sample listing"],
+    phone: "Not provided",
   },
   {
     id: "opp_2",
-    title: "District Skill Development Centre",
+    title: "Example Skills Assessment Centre",
     distance: "3.1 km away",
     type: "Certification",
-    address: "Near ITI Campus, Main bypass road",
-    timing: "Assessment Date: 15th of next month",
-    stipend: "Prior Learning Recognition (RPL) Free",
+    address: "Example location • replace with verified centre",
+    timing: "Example assessment timing • confirm locally",
+    stipend: "Not verified",
     seatsRemaining: 15,
-    tags: ["Electrical Wireman", "Govt Certificate", "Instant ID"],
-    phone: "+91 98765 43211",
+    tags: ["Electrical example", "Credential details unverified", "Sample listing"],
+    phone: "Not provided",
   },
   {
     id: "opp_3",
-    title: "Surya Urja Green Enterprise Hub",
+    title: "Example Local Enterprise Hub",
     distance: "4.7 km away",
     type: "Opportunity",
-    address: "Agro-Industrial Park, Plot 22",
-    timing: "Full Time / Freelance Contract",
-    stipend: "Paid Apprenticeship: ₹10,000 / mo",
+    address: "Example location • replace with verified provider",
+    timing: "Example work format • confirm with provider",
+    stipend: "Not verified",
     seatsRemaining: 4,
-    tags: ["Rooftop Installation", "Tools Provided", "PPO Option"],
-    phone: "+91 98765 43212",
+    tags: ["Rooftop work example", "Support unverified", "Sample listing"],
+    phone: "Not provided",
   },
 ];
 
@@ -365,14 +366,14 @@ export const mockRoadmap: RoadmapMilestone[] = [
     title: "You (Where You Start)",
     subtitle: "Class 12 • Farming & Electrical Basics",
     status: "completed",
-    badge: "Verified Voice Profile",
+    badge: "Sample profile",
   },
   {
     id: "step_assessment",
     title: "Skill Assessment & Mapping",
     subtitle: "NSQF Gap identified: Solar & Energy Tech",
     status: "completed",
-    badge: "Score: 92% Match",
+    badge: "Illustrative score",
   },
   {
     id: "step_training",
@@ -380,23 +381,23 @@ export const mockRoadmap: RoadmapMilestone[] = [
     subtitle: "6 Months at PMKK Centre (2.4 km away)",
     status: "current",
     duration: "Next Step • 6 Months",
-    badge: "100% Free via PM-AJAY GIA",
+    badge: "Support not verified",
   },
   {
     id: "step_cert",
     title: "NSQF National Certification",
-    subtitle: "Level 4 Skill India Recognized Credential",
+    subtitle: "Example credential • confirm recognition",
     status: "upcoming",
     duration: "Month 6",
-    badge: "Govt Badge",
+    badge: "Credential not verified",
   },
   {
     id: "step_apprentice",
     title: "Guided Apprenticeship & Toolkit",
-    subtitle: "Paid local rooftop projects + ₹15,000 Tool Grant",
+    subtitle: "Example opportunity • verify provider and support",
     status: "upcoming",
     duration: "Month 7 - 9",
-    badge: "Toolkit Granted",
+    badge: "Sample milestone",
   },
   {
     id: "step_livelihood",
@@ -404,6 +405,6 @@ export const mockRoadmap: RoadmapMilestone[] = [
     subtitle: "Certified Solar Professional / Local Enterprise",
     status: "upcoming",
     duration: "Sustainable Career",
-    badge: "Goal: ₹20k+/mo",
+    badge: "Income outcomes not estimated",
   },
 ];

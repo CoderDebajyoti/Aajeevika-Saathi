@@ -1,14 +1,12 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import {
   Text,
   StyleSheet,
-  Animated,
   TouchableOpacity,
   ViewStyle,
   Platform,
   View,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { radii } from '../theme/radii';
@@ -30,44 +28,17 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
   style,
   disabled = false,
 }) => {
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-
-  const handlePressIn = () => {
-    Animated.spring(scaleAnim, {
-      toValue: 0.97,
-      useNativeDriver: true,
-      speed: 40,
-      bounciness: 4,
-    }).start();
-  };
-
-  const handlePressOut = () => {
-    Animated.spring(scaleAnim, {
-      toValue: 1,
-      useNativeDriver: true,
-      speed: 30,
-      bounciness: 6,
-    }).start();
-  };
-
   return (
-    <Animated.View style={[{ transform: [{ scale: scaleAnim }] }, style]}>
+    <View style={style}>
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={onPress}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={label}
         style={styles.touchable}
       >
-        <LinearGradient
-          colors={disabled ? ['#CBD5E1', '#94A3B8'] : colors.orange.gradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.gradient}
-        >
+        <View style={[styles.buttonSurface, disabled && styles.buttonDisabled]}>
           <View style={styles.contentRow}>
             <View style={styles.textContainer}>
               <Text style={styles.label}>{label}</Text>
@@ -75,34 +46,38 @@ export const PrimaryButton: React.FC<PrimaryButtonProps> = ({
             </View>
             {icon && <View style={styles.iconContainer}>{icon}</View>}
           </View>
-        </LinearGradient>
+        </View>
       </TouchableOpacity>
-    </Animated.View>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   touchable: {
-    borderRadius: radii.pill,
+    borderRadius: radii.lg,
     ...Platform.select({
       ios: {
-        shadowColor: colors.orange[600],
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.3,
-        shadowRadius: 14,
+        shadowColor: colors.navy[900],
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 5,
       },
       android: {
-        elevation: 6,
+        elevation: 2,
       },
     }),
   },
-  gradient: {
+  buttonSurface: {
+    backgroundColor: colors.orange[700],
     minHeight: 56,
     paddingVertical: 14,
     paddingHorizontal: 28,
-    borderRadius: radii.pill,
+    borderRadius: radii.lg,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  buttonDisabled: {
+    backgroundColor: '#64748B',
   },
   contentRow: {
     flexDirection: 'row',

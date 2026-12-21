@@ -19,13 +19,13 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   const getBackgroundColor = () => {
     switch (tint) {
       case 'warm':
-        return '#FFFBF5';
+        return colors.surface.tintOrange;
       case 'green':
-        return '#F5FBF6';
+        return colors.surface.tintGreen;
       case 'cyan':
-        return '#F2FAFE';
+        return colors.cyan[50];
       default:
-        return 'rgba(255, 255, 255, 0.92)';
+        return colors.surface.card;
     }
   };
 
@@ -61,7 +61,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: radii.xl,
+    borderRadius: radii.lg,
     padding: 18,
     borderWidth: 1,
     overflow: 'hidden',
@@ -70,12 +70,12 @@ const styles = StyleSheet.create({
     ...Platform.select({
       ios: {
         shadowColor: '#102A43',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.07,
-        shadowRadius: 16,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.04,
+        shadowRadius: 5,
       },
       android: {
-        elevation: 3,
+        elevation: 1,
       },
     }),
   },

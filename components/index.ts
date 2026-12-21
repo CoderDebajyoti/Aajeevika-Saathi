@@ -11,3 +11,5 @@ export * from './ScreenContainer';
 export * from './SkillConstellation';
 export * from './MockMapVisual';
 export * from './CurvedRoadmap';
+export * from './FormInput';
+export * from './PrototypeNotice';

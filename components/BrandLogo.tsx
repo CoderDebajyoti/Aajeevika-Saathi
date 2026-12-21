@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Svg, { Path, Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from 'react-native-svg';
+import Svg, { Path, Circle } from 'react-native-svg';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { spacing } from '../theme/spacing';
@@ -20,59 +20,30 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.headerRow}>
-        {/* Custom Brand Symbol: Human Heart/Hands + Leaf/Growth + Voice Wave */}
+        {/* Flat sprout and voice mark using the core brand colors. */}
         <View style={[styles.iconWrapper, { width: iconSize, height: iconSize }]}>
           <Svg width={iconSize} height={iconSize} viewBox="0 0 64 64" fill="none">
-            <Defs>
-              {/* Saffron Gradient */}
-              <SvgLinearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
-                <Stop offset="0%" stopColor="#FB923C" />
-                <Stop offset="100%" stopColor="#EA580C" />
-              </SvgLinearGradient>
-
-              {/* Growth Green Gradient */}
-              <SvgLinearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
-                <Stop offset="0%" stopColor="#4ADE80" />
-                <Stop offset="100%" stopColor="#15803D" />
-              </SvgLinearGradient>
-
-              {/* Sky Cyan Gradient */}
-              <SvgLinearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="1">
-                <Stop offset="0%" stopColor="#67E8F9" />
-                <Stop offset="100%" stopColor="#0284C7" />
-              </SvgLinearGradient>
-            </Defs>
-
-            {/* Background Halo */}
-            <Circle cx="32" cy="32" r="30" fill="#FFF8F0" stroke="#FEE8D6" strokeWidth="1.5" />
-
-            {/* Organic Growth Leaf (Right side - Green) */}
+            <Circle cx="32" cy="32" r="30" fill="#FFF8F1" stroke="#FED7AA" strokeWidth="1.5" />
+            <Path d="M32 47V30" stroke={colors.green[700]} strokeWidth="3" strokeLinecap="round" />
             <Path
-              d="M32 46C32 46 47 43 47 27C47 17 38 15 32 15C32 23 35 34 32 46Z"
-              fill="url(#greenGrad)"
-              opacity="0.9"
+              d="M32 39C32 29 38 22 48 21C48 31 42 38 32 39Z"
+              fill={colors.green[600]}
             />
-
-            {/* Human/Voice Rising Arc (Left side - Saffron) */}
             <Path
-              d="M32 46C32 46 17 43 17 27C17 19 23 16 28 17C26 24 29 37 32 46Z"
-              fill="url(#orangeGrad)"
+              d="M32 34C32 25 26 19 17 18C17 27 23 33 32 34Z"
+              fill={colors.orange[500]}
             />
-
-            {/* Central Sprout Core (Rising Sun / Soul) */}
-            <Circle cx="32" cy="22" r="4.5" fill="#F97316" />
-
-            {/* Voice Soundwaves (Cyan / Technology Accents) */}
+            <Circle cx="32" cy="16" r="3" fill={colors.orange[600]} />
             <Path
-              d="M48 24C51 28 51 34 48 38"
-              stroke="url(#cyanGrad)"
-              strokeWidth="2.5"
+              d="M50 26C53 29 53 34 50 37"
+              stroke={colors.navy[500]}
+              strokeWidth="2"
               strokeLinecap="round"
             />
             <Path
-              d="M16 24C13 28 13 34 16 38"
-              stroke="#FDBA74"
-              strokeWidth="2.5"
+              d="M14 26C11 29 11 34 14 37"
+              stroke={colors.navy[500]}
+              strokeWidth="2"
               strokeLinecap="round"
             />
           </Svg>
@@ -110,11 +81,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconWrapper: {
-    shadowColor: colors.orange[500],
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.18,
-    shadowRadius: 10,
-    elevation: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   textColumn: {
     marginLeft: spacing.md,

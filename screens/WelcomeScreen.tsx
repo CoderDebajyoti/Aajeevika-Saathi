@@ -10,7 +10,6 @@ import {
   Dimensions,
   Platform,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
   ArrowRight,
   Sparkles,
@@ -21,7 +20,6 @@ import {
   X,
   Volume2,
   CheckCircle2,
-  HeartHandshake,
 } from 'lucide-react-native';
 
 import { colors } from '../theme/colors';
@@ -30,12 +28,8 @@ import { spacing } from '../theme/spacing';
 import { radii } from '../theme/radii';
 import {
   BrandLogo,
-  HeroVisual,
+  VoiceOrb,
   PrimaryButton,
-  SecondaryButton,
-  GlassCard,
-  AnimatedEntrance,
-  TrustBadge,
   VoiceState,
 } from '../components';
 
@@ -62,54 +56,25 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFFDF8" />
 
-      {/* Dynamic Light Theme Canvas with Organic Gradients */}
-      <View style={styles.canvasBackground} pointerEvents="none">
-        <LinearGradient
-          colors={['#FFF1E0', '#FFFDF8']}
-          style={styles.topAmbientGradient}
-        />
-        <LinearGradient
-          colors={['transparent', '#F2F8EF']}
-          style={styles.bottomAmbientGradient}
-        />
-      </View>
+      <View style={styles.page}>
+        <View style={styles.topBar}>
+          <BrandLogo size="md" showTagline={false} />
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => setSelectedLanguage(l => (l === 'hi' ? 'en' : 'hi'))}
+            style={styles.langPill}
+            accessibilityRole="button"
+            accessibilityLabel="Switch language between Hindi and English"
+          >
+            <Languages size={15} color={colors.navy[700]} />
+            <Text style={styles.langText}>
+              {selectedLanguage === 'hi' ? 'हिन्दी • Eng' : 'Eng • हिन्दी'}
+            </Text>
+          </TouchableOpacity>
+        </View>
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        bounces={true}
-      >
-        {/* Top Bar: Brand Logo & Interactive Language/Accessibility Pill */}
-        <AnimatedEntrance delay={100} distance={15}>
-          <View style={styles.topBar}>
-            <BrandLogo size="md" showTagline={false} />
-
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => setSelectedLanguage(l => (l === 'hi' ? 'en' : 'hi'))}
-              style={styles.langPill}
-              accessibilityRole="button"
-              accessibilityLabel="Switch language between Hindi and English"
-            >
-              <Languages size={15} color={colors.navy[700]} />
-              <Text style={styles.langText}>
-                {selectedLanguage === 'hi' ? 'हिन्दी • Eng' : 'Eng • हिन्दी'}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </AnimatedEntrance>
-
-        {/* Social Impact Trust Badge */}
-        <AnimatedEntrance delay={200} distance={15} style={styles.badgeRow}>
-          <TrustBadge
-            label="PM-AJAY GIA Component"
-            sublabel="Voice-First Livelihood & Skilling"
-          />
-        </AnimatedEntrance>
-
-        {/* Expressive Humanist Headline */}
-        <AnimatedEntrance delay={300} distance={20} style={styles.headlineBlock}>
+        <View style={styles.content}>
+          <Text style={styles.eyebrow}>PROTOTYPE PREVIEW · SAMPLE DATA</Text>
           <Text style={styles.headline}>
             {selectedLanguage === 'hi' ? (
               <>
@@ -119,117 +84,47 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               </>
             ) : (
               <>
-                <Text style={styles.headlineDark}>Turn Your </Text>
-                <Text style={styles.headlineHighlight}>Voice</Text>
-                <Text style={styles.headlineDark}> Into Real Opportunity</Text>
+                <Text style={styles.headlineDark}>Turn your </Text>
+                <Text style={styles.headlineHighlight}>voice</Text>
+                <Text style={styles.headlineDark}> into opportunity</Text>
               </>
             )}
           </Text>
-
-          <Text style={styles.taglineLine}>
-            "Your Voice • Your Skills • A Brighter Tomorrow"
-          </Text>
-
           <Text style={styles.supportingText}>
-            Discover the skills, training and opportunities that can shape your
-            next step. Designed for beneficiaries under PM-AJAY.
+            Discover skills, training and local opportunities with Aajeevika Saathi.
           </Text>
-        </AnimatedEntrance>
 
-        {/* Central Hero Visual: Interactive VoiceOrb + Resonating Waves + Floating Skills */}
-        <AnimatedEntrance delay={400} distance={25} style={styles.heroWrapper}>
-          <HeroVisual
-            voiceState={voiceState}
-            onVoicePress={handleVoiceOrbPress}
-          />
-        </AnimatedEntrance>
+          <View style={styles.voiceArea}>
+            <VoiceOrb
+              state={voiceState}
+              onPress={handleVoiceOrbPress}
+              size={154}
+              showStatusLabel={false}
+            />
+            <Text style={styles.voiceLabel}>
+              {voiceState === 'idle' ? 'Tap the microphone to try voice mode' : 'Voice mode preview'}
+            </Text>
+          </View>
+        </View>
 
-        {/* State Demo Helper Note */}
-        <AnimatedEntrance delay={480} distance={15} style={styles.hintCardWrapper}>
-          <GlassCard tint="warm" variant="subtle" style={styles.hintCard}>
-            <View style={styles.hintRow}>
-              <Sparkles size={16} color={colors.orange[600]} />
-              <Text style={styles.hintCardText}>
-                Interactive Prototype: Tap the orb above to test{' '}
-                <Text style={styles.hintBold}>Idle</Text>,{' '}
-                <Text style={styles.hintBold}>Listening</Text>,{' '}
-                <Text style={styles.hintBold}>Thinking</Text>, and{' '}
-                <Text style={styles.hintBold}>Responding</Text>.
-              </Text>
-            </View>
-          </GlassCard>
-        </AnimatedEntrance>
-
-        {/* Interactive Livelihood Journey Highlights (Value Proposition) */}
-        <AnimatedEntrance delay={550} distance={20} style={styles.highlightsContainer}>
-          <GlassCard style={styles.pathwayCard}>
-            <View style={styles.pathwayHeader}>
-              <View style={styles.pathwayIconWrap}>
-                <HeartHandshake size={18} color={colors.green[700]} />
-              </View>
-              <View style={styles.pathwayHeaderTextWrap}>
-                <Text style={styles.pathwayTitle}>Empowering Your Ambition</Text>
-                <Text style={styles.pathwaySub}>Tailored for GIA Beneficiaries</Text>
-              </View>
-            </View>
-
-            <View style={styles.stepsRow}>
-              <View style={styles.stepItem}>
-                <View style={[styles.stepDot, { backgroundColor: colors.orange[500] }]}>
-                  <Text style={styles.stepDotText}>1</Text>
-                </View>
-                <Text style={styles.stepTitle}>Speak</Text>
-                <Text style={styles.stepDesc}>No complex forms</Text>
-              </View>
-
-              <View style={styles.stepDivider} />
-
-              <View style={styles.stepItem}>
-                <View style={[styles.stepDot, { backgroundColor: colors.cyan[600] }]}>
-                  <Text style={styles.stepDotText}>2</Text>
-                </View>
-                <Text style={styles.stepTitle}>Discover</Text>
-                <Text style={styles.stepDesc}>NSQF skill gaps</Text>
-              </View>
-
-              <View style={styles.stepDivider} />
-
-              <View style={styles.stepItem}>
-                <View style={[styles.stepDot, { backgroundColor: colors.green[600] }]}>
-                  <Text style={styles.stepDotText}>3</Text>
-                </View>
-                <Text style={styles.stepTitle}>Prosper</Text>
-                <Text style={styles.stepDesc}>Local livelihoods</Text>
-              </View>
-            </View>
-          </GlassCard>
-        </AnimatedEntrance>
-
-        {/* Action CTAs */}
-        <AnimatedEntrance delay={650} distance={25} style={styles.actionBlock}>
+        <View style={styles.actionBlock}>
           <PrimaryButton
             label="Start Your Journey"
-            subtitle="100% Free • Guided by PM-AJAY Saathi"
             onPress={onStartJourney}
-            icon={<ArrowRight size={20} color="#FFFFFF" strokeWidth={2.4} />}
+            icon={<ArrowRight size={19} color="#FFFFFF" strokeWidth={2.4} />}
             style={styles.primaryBtn}
           />
-
-          <SecondaryButton
-            label="Explore How It Works"
-            icon={<BookOpen size={16} color={colors.navy[700]} />}
+          <TouchableOpacity
+            style={styles.howLink}
+            activeOpacity={0.7}
             onPress={() => setShowHowItWorks(true)}
-            style={styles.secondaryBtn}
-          />
-        </AnimatedEntrance>
-
-        {/* Footer Footnote */}
-        <View style={styles.footerInfo}>
-          <Text style={styles.footerText}>
-            Ministry of Social Justice & Empowerment • Government of India
-          </Text>
+            accessibilityRole="button"
+          >
+            <BookOpen size={15} color={colors.navy[700]} />
+            <Text style={styles.howLinkText}>How it works</Text>
+          </TouchableOpacity>
         </View>
-      </ScrollView>
+      </View>
 
       {/* Modal: "Explore How It Works" */}
       <Modal
@@ -265,9 +160,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <Volume2 size={18} color={colors.orange[600]} />
                 </View>
                 <View style={styles.modalStepInfo}>
-                  <Text style={styles.modalStepHeading}>1. Natural Voice Conversation</Text>
+                <Text style={styles.modalStepHeading}>1. Voice interaction</Text>
                   <Text style={styles.modalStepText}>
-                    Speak freely in Hindi or your local dialect. No technical literacy or typing required.
+                    The demo advances through sample voice states. It does not record or transcribe speech.
                   </Text>
                 </View>
               </View>
@@ -278,9 +173,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <Sparkles size={18} color={colors.cyan[600]} />
                 </View>
                 <View style={styles.modalStepInfo}>
-                  <Text style={styles.modalStepHeading}>2. Deep Skill Profiling</Text>
+                <Text style={styles.modalStepHeading}>2. Sample profile</Text>
                   <Text style={styles.modalStepText}>
-                    Our AI understands your informal experiences, craft background, and personal aspirations.
+                    Example experience and goals help show how a future profile could be organized.
                   </Text>
                 </View>
               </View>
@@ -291,9 +186,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <Award size={18} color={colors.green[600]} />
                 </View>
                 <View style={styles.modalStepInfo}>
-                  <Text style={styles.modalStepHeading}>3. NSQF-Aligned Skill Mapping</Text>
+                <Text style={styles.modalStepHeading}>3. Skills and training</Text>
                   <Text style={styles.modalStepText}>
-                    Pinpoints certified qualification courses and subsidies eligible under PM-AJAY GIA.
+                    Example pathways are shown for discussion. Qualifications and programme support are not verified.
                   </Text>
                 </View>
               </View>
@@ -304,9 +199,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <TrendingUp size={18} color="#DC2626" />
                 </View>
                 <View style={styles.modalStepInfo}>
-                  <Text style={styles.modalStepHeading}>4. Local Livelihood Roadmap</Text>
+                <Text style={styles.modalStepHeading}>4. Opportunity roadmap</Text>
                   <Text style={styles.modalStepText}>
-                    Connects you directly to micro-credit, enterprise setup, and verified nearby job opportunities.
+                    Sample listings illustrate possible next steps. No provider referral is connected.
                   </Text>
                 </View>
               </View>
@@ -314,7 +209,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <View style={styles.modalSuccessBanner}>
                 <CheckCircle2 size={18} color={colors.green[600]} />
                 <Text style={styles.modalSuccessText}>
-                  Designed for maximum social impact with zero barrier to entry.
+                  Prototype screens use sample information and do not determine eligibility.
                 </Text>
               </View>
             </ScrollView>
@@ -339,35 +234,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.surface.background,
   },
-  canvasBackground: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  topAmbientGradient: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 380,
-    opacity: 0.7,
-  },
-  bottomAmbientGradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 250,
-  },
-  scrollView: {
+  page: {
     flex: 1,
-  },
-  scrollContent: {
     paddingHorizontal: spacing.gutter,
     paddingTop: spacing.sm,
-    paddingBottom: spacing['4xl'],
+    paddingBottom: spacing.xs,
+    justifyContent: 'space-between',
   },
   topBar: {
     flexDirection: 'row',
@@ -397,12 +269,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontSize: 12,
   },
-  badgeRow: {
-    marginTop: spacing.md,
-    alignItems: 'flex-start',
+  content: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingVertical: spacing.sm,
   },
-  headlineBlock: {
-    marginTop: spacing.md,
+  eyebrow: {
+    ...typography.caption,
+    color: colors.green[700],
+    fontWeight: '800',
+    fontSize: 10,
+    letterSpacing: 1.1,
+    marginBottom: spacing.xs,
   },
   headline: {
     ...typography.heroTitle,
@@ -418,152 +296,44 @@ const styles = StyleSheet.create({
     color: colors.orange[600],
     fontWeight: '800',
   },
-  taglineLine: {
-    ...typography.caption,
-    fontSize: 13,
-    color: colors.green[700],
-    fontWeight: '700',
-    marginTop: 6,
-    letterSpacing: 0.2,
-  },
   supportingText: {
     ...typography.body,
-    fontSize: 14.5,
-    lineHeight: 22,
-    color: colors.navy[600],
-    marginTop: spacing.xs,
-  },
-  heroWrapper: {
-    marginTop: spacing.sm,
-    marginBottom: spacing.xs,
-  },
-  hintCardWrapper: {
-    marginVertical: spacing.xs,
-  },
-  hintCard: {
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: radii.md,
-    backgroundColor: '#FFFBF3',
-    borderColor: '#FED7AA',
-  },
-  hintRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  hintCardText: {
-    ...typography.caption,
-    fontSize: 12,
-    color: colors.navy[800],
-    flex: 1,
-    lineHeight: 16,
-  },
-  hintBold: {
-    fontWeight: '700',
-    color: colors.orange[700],
-  },
-  highlightsContainer: {
-    marginTop: spacing.sm,
-  },
-  pathwayCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    borderRadius: radii.lg,
-    padding: 16,
-    borderColor: '#ECE5D8',
-  },
-  pathwayHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 14,
-  },
-  pathwayIconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: colors.green[100],
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 10,
-  },
-  pathwayHeaderTextWrap: {
-    flex: 1,
-  },
-  pathwayTitle: {
-    ...typography.h3,
-    fontSize: 15,
+    fontSize: 14,
     lineHeight: 20,
-    color: colors.navy[900],
-    fontWeight: '700',
-  },
-  pathwaySub: {
-    ...typography.caption,
-    fontSize: 11,
-    color: colors.navy[400],
-  },
-  stepsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: 4,
-  },
-  stepItem: {
-    alignItems: 'center',
-    flex: 1,
-  },
-  stepDot: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 6,
-  },
-  stepDotText: {
-    color: '#FFFFFF',
-    fontWeight: '800',
-    fontSize: 12,
-  },
-  stepTitle: {
-    ...typography.caption,
-    fontWeight: '700',
-    fontSize: 12,
-    color: colors.navy[800],
-  },
-  stepDesc: {
-    ...typography.caption,
-    fontSize: 10,
     color: colors.navy[600],
-    marginTop: 2,
-    textAlign: 'center',
+    marginTop: spacing.sm,
+    maxWidth: 360,
   },
-  stepDivider: {
-    width: 24,
-    height: 1.5,
-    backgroundColor: '#E7DFD3',
-    alignSelf: 'center',
-    marginBottom: 18,
+  voiceArea: {
+    alignItems: 'center',
+    marginTop: spacing.sm,
+  },
+  voiceLabel: {
+    ...typography.caption,
+    color: colors.navy[600],
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: -spacing.xs,
   },
   actionBlock: {
-    marginTop: spacing.lg,
-    gap: spacing.md,
+    paddingTop: spacing.sm,
+    gap: spacing.xs,
   },
   primaryBtn: {
     width: '100%',
   },
-  secondaryBtn: {
-    width: '100%',
-  },
-  footerInfo: {
-    marginTop: spacing.xl,
+  howLink: {
+    minHeight: 38,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
   },
-  footerText: {
+  howLinkText: {
     ...typography.caption,
-    fontSize: 11,
-    color: colors.navy[400],
-    textAlign: 'center',
-    letterSpacing: 0.2,
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.navy[700],
   },
   modalOverlay: {
     flex: 1,

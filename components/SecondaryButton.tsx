@@ -1,8 +1,7 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import {
   Text,
   StyleSheet,
-  Animated,
   TouchableOpacity,
   ViewStyle,
   View,
@@ -24,31 +23,11 @@ export const SecondaryButton: React.FC<SecondaryButtonProps> = ({
   icon,
   style,
 }) => {
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-
-  const handlePressIn = () => {
-    Animated.spring(scaleAnim, {
-      toValue: 0.97,
-      useNativeDriver: true,
-      speed: 40,
-    }).start();
-  };
-
-  const handlePressOut = () => {
-    Animated.spring(scaleAnim, {
-      toValue: 1,
-      useNativeDriver: true,
-      speed: 30,
-    }).start();
-  };
-
   return (
-    <Animated.View style={[{ transform: [{ scale: scaleAnim }] }, style]}>
+    <View style={style}>
       <TouchableOpacity
         activeOpacity={0.8}
         onPress={onPress}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
         accessibilityRole="button"
         accessibilityLabel={label}
         style={styles.button}
@@ -58,7 +37,7 @@ export const SecondaryButton: React.FC<SecondaryButtonProps> = ({
           <Text style={styles.label}>{label}</Text>
         </View>
       </TouchableOpacity>
-    </Animated.View>
+    </View>
   );
 };
 
@@ -67,10 +46,10 @@ const styles = StyleSheet.create({
     minHeight: 50,
     paddingVertical: 12,
     paddingHorizontal: 22,
-    borderRadius: radii.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.85)',
-    borderWidth: 1.5,
-    borderColor: '#E7DFD3',
+    borderRadius: radii.lg,
+    backgroundColor: colors.surface.card,
+    borderWidth: 1,
+    borderColor: colors.border.medium,
     alignItems: 'center',
     justifyContent: 'center',
   },
