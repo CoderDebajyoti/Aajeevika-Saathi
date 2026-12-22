@@ -17,10 +17,7 @@ import {
   ArrowRight,
   RotateCcw,
   CheckCircle2,
-  Calendar,
-  Phone,
   X,
-  Compass,
 } from 'lucide-react-native';
 
 interface LivelihoodRoadmapScreenProps {

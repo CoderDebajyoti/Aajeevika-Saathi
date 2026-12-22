@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import Svg, { Line, Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { colors } from '../theme/colors';
@@ -15,9 +15,9 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = ({
   onSelectSkill,
   selectedSkillId,
 }) => {
-  const pulseAnim = useRef(new Animated.Value(1)).current;
-  const floatAnim1 = useRef(new Animated.Value(0)).current;
-  const floatAnim2 = useRef(new Animated.Value(0)).current;
+  const [pulseAnim] = useState<Animated.Value>(() => new Animated.Value(1));
+  const [floatAnim1] = useState<Animated.Value>(() => new Animated.Value(0));
+  const [floatAnim2] = useState<Animated.Value>(() => new Animated.Value(0));
 
   useEffect(() => {
     const pulseLoop = Animated.loop(
@@ -74,7 +74,7 @@ export const SkillConstellation: React.FC<SkillConstellationProps> = ({
       floatLoop1.stop();
       floatLoop2.stop();
     };
-  }, []);
+  }, [pulseAnim, floatAnim1, floatAnim2]);
 
   const getSkillIcon = (id: string, color: string) => {
     switch (id) {

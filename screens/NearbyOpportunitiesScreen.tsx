@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { ScreenContainer } from '../components/ScreenContainer';
 import { PrimaryButton } from '../components/PrimaryButton';
-import { SecondaryButton } from '../components/SecondaryButton';
 import { GlassCard } from '../components/GlassCard';
 import { PrototypeNotice } from '../components/PrototypeNotice';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
@@ -15,11 +14,8 @@ import { mockOpportunities, OpportunityItem } from '../data/prototypeData';
 import {
   MapPin,
   Clock,
-  Sparkles,
-  Phone,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
   Navigation,
 } from 'lucide-react-native';
 

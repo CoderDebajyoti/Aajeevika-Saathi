@@ -1,7 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import { ScreenContainer } from '../components/ScreenContainer';
-import { PrimaryButton } from '../components/PrimaryButton';
 import { GlassCard } from '../components/GlassCard';
 import { PrototypeNotice } from '../components/PrototypeNotice';
 import { AnimatedEntrance } from '../components/AnimatedEntrance';
@@ -30,7 +29,7 @@ export const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({
   onBack,
   onSelectPathway,
 }) => {
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const [pulseAnim] = useState<Animated.Value>(() => new Animated.Value(1));
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -49,7 +48,7 @@ export const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({
     );
     loop.start();
     return () => loop.stop();
-  }, []);
+  }, [pulseAnim]);
 
   const getPathwayIcon = (id: string) => {
     switch (id) {

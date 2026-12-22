@@ -16,7 +16,6 @@ import {
   Clock,
   BookOpen,
   CheckCircle2,
-  ArrowRight,
 } from 'lucide-react-native';
 
 interface PathwayDetailScreenProps {

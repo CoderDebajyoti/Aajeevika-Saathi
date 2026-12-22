@@ -10,7 +10,7 @@ import { typography } from '../theme/typography';
 import { spacing } from '../theme/spacing';
 import { radii } from '../theme/radii';
 import { mockSkills, mockOpportunityGap, SkillItem } from '../data/prototypeData';
-import { Sun, ArrowRight, Sparkles, TrendingUp, Info } from 'lucide-react-native';
+import { Sun, ArrowRight, Sparkles } from 'lucide-react-native';
 
 interface SkillLandscapeScreenProps {
   onBack: () => void;
@@ -34,7 +34,7 @@ export const SkillLandscapeScreen: React.FC<SkillLandscapeScreenProps> = ({
         <View style={styles.headerBlock}>
           <Text style={styles.title}>Your Skill Landscape</Text>
           <Text style={styles.subtitle}>
-            Let's see what you already bring to the table.
+            Let&apos;s see what you already bring to the table.
           </Text>
         </View>
       </AnimatedEntrance>

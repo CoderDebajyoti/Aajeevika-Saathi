@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import Svg, { Path, Circle, Defs, LinearGradient as SvgLinearGradient, Stop, Rect } from 'react-native-svg';
 import { colors } from '../theme/colors';
@@ -16,7 +16,7 @@ export const MockMapVisual: React.FC<MockMapVisualProps> = ({
   selectedOpportunityId,
   onSelectOpportunity,
 }) => {
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const [pulseAnim] = useState<Animated.Value>(() => new Animated.Value(1));
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -35,7 +35,7 @@ export const MockMapVisual: React.FC<MockMapVisualProps> = ({
     );
     loop.start();
     return () => loop.stop();
-  }, []);
+  }, [pulseAnim]);
 
   const pins = [
     { opp: mockOpportunities[0], x: 230, y: 70, color: colors.orange[600], icon: BookOpen },

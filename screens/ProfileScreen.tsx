@@ -23,7 +23,6 @@ import {
   Edit3,
   X,
   ArrowRight,
-  ShieldCheck,
 } from 'lucide-react-native';
 
 interface ProfileScreenProps {

@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
-import Svg, { Path, Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from 'react-native-svg';
+import Svg, { Path, Defs, LinearGradient as SvgLinearGradient, Stop } from 'react-native-svg';
 import { colors } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { radii } from '../theme/radii';
@@ -8,7 +8,7 @@ import { mockRoadmap, RoadmapMilestone } from '../data/prototypeData';
 import { Check, Compass, Sun, Award, Wrench, TrendingUp, Sparkles } from 'lucide-react-native';
 
 export const CurvedRoadmap: React.FC = () => {
-  const pulseAnim = useRef(new Animated.Value(1)).current;
+  const [pulseAnim] = useState<Animated.Value>(() => new Animated.Value(1));
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -27,7 +27,7 @@ export const CurvedRoadmap: React.FC = () => {
     );
     loop.start();
     return () => loop.stop();
-  }, []);
+  }, [pulseAnim]);
 
   const getMilestoneIcon = (id: string, status: string) => {
     if (status === 'completed') {

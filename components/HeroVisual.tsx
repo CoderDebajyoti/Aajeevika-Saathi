@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
 import Svg, { Path, Circle, Defs, RadialGradient as SvgRadialGradient, Stop } from 'react-native-svg';
 import { colors } from '../theme/colors';
@@ -16,9 +16,9 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({
   onVoicePress,
 }) => {
   // Floating animation for skill chips
-  const floatAnim1 = useRef(new Animated.Value(0)).current;
-  const floatAnim2 = useRef(new Animated.Value(0)).current;
-  const floatAnim3 = useRef(new Animated.Value(0)).current;
+  const [floatAnim1] = useState<Animated.Value>(() => new Animated.Value(0));
+  const [floatAnim2] = useState<Animated.Value>(() => new Animated.Value(0));
+  const [floatAnim3] = useState<Animated.Value>(() => new Animated.Value(0));
 
   useEffect(() => {
     const createFloat = (val: Animated.Value, distance: number, dur: number, delay = 0) =>
@@ -53,7 +53,7 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({
       f2.stop();
       f3.stop();
     };
-  }, []);
+  }, [floatAnim1, floatAnim2, floatAnim3]);
 
   return (
     <View style={styles.container}>

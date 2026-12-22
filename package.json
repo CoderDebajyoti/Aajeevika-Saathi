@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "expo": "~57.0.24",
+    "expo": "~57.0.34",
     "expo-constants": "~57.0.25",
     "expo-linear-gradient": "~57.0.2",
     "expo-linking": "~57.0.14",
